@@ -1,11 +1,13 @@
 {% extends "base.html" %}
 
 {% block scriptblock %}
-<script src="{{url_for('static', filename='js/p5.min.js')}}"></script>
-<script src="{{url_for('static', filename='js/Tone.js')}}"></script>
+<script src="{{url_for('static', filename='js/lib/p5.min.js')}}"></script>
+<script src="{{url_for('static', filename='js/lib/Tone.js')}}"></script>
+<script src="{{url_for('static', filename='js/Global.js')}}"></script>
 <script src="{{url_for('static', filename='js/main.js')}}"></script>
 {% endblock %}
 
 {% block content %}
 <h1>Mini Project 2</h1>
+<button id="record">Record</button>
 {% endblock %}
