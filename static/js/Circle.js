@@ -16,21 +16,22 @@ class Circle {
 
   }
 
-  draw(pg, spread) {
+  draw(spread) {
     // console.log(spread);
     this.t += deltaTime / 1000;
-    const margin = pg.width * 0.2;
-    const container = pg.width - margin * 2;
+    const margin = width * 0.2;
+    const container = width - margin * 2;
     const x = margin + this.n_position * container;
     const d = container / 4 * this.m;
-    const amplitude = pg.height * map(spread, 0.15, 0.25, 0.1, 0.3) * 0.5;
+    const amplitude = height * map(spread, 0.15, 0.25, 0.1, 0.3) * 0.5;
     this.speed = map(spread, 0.15, 0.25, 0.25, 1.5);
+    colorMode(HSB);
     this.color = color(G.HUE, 75, 100);
-    const y = pg.height / 2 + amplitude * Math.sin(this.t * this.speed + this.offset);
-    pg.stroke(G.COLORS.STROKE)
-    pg.strokeWeight(Math.max(1.5, 2/960 * pg.width));
-    // pg.noStroke();
-      pg.fill(this.color);
-      pg.circle(x, y, d);
+    const y = height / 2 + amplitude * Math.sin(this.t * this.speed + this.offset);
+    stroke(G.COLORS.STROKE)
+    strokeWeight(Math.max(1.5, 2/960 * width));
+    // noStroke();
+      fill(this.color);
+      circle(x, y, d);
   }
 }

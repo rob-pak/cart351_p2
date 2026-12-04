@@ -20,7 +20,7 @@
   font-display: swap;
 }
 
-body {
+body, button {
     color: var(--text);
     font-family: "PP Mondwest", sans-serif;
     font-size: 1.5rem;
@@ -47,8 +47,28 @@ canvas {
     z-index: -1;
 }
 
+.interface {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
 .title {
     padding: 3rem;
     width: 100%;
     text-align: center;
+}
+
+.controls {
+    padding: 3rem;
+}
+
+button {
+    background-color: var(--text);
+    color: var(--background);
+    border: none;
+    padding: 1rem 2rem;
+    cursor: pointer;
 }

@@ -4,12 +4,13 @@
 <script src="{{url_for('static', filename='js/lib/p5.min.js')}}"></script>
 <script src="{{url_for('static', filename='js/lib/Tone.js')}}"></script>
 <script src="{{url_for('static', filename='js/Global.js')}}"></script>
+<script src="{{url_for('static', filename='js/Smiley.js')}}"></script>
 <script src="{{url_for('static', filename='js/Circle.js')}}"></script>
 <script src="{{url_for('static', filename='js/main.js')}}"></script>
 {% endblock %}
 
 {% block content %}
-<section>
+<section class="interface">
     <div class="title">
         <h1>How does the weather make you feel today?</h1>
         <p>Record a sound that best represents your answer.</p>
