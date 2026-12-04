@@ -10,7 +10,7 @@ function main() {
 function recordMic() {
   meter_values.length = 0;
   circles.length = 0;
-  const meter = new Tone.Meter({smoothing: 0.3, normalRange: true});
+  const meter = new Tone.Meter({smoothing: 0.6, normalRange: true});
   const mic = new Tone.UserMedia().connect(meter);
   mic.open().then(() => {
       // promise resolves when input is available
@@ -26,19 +26,28 @@ function recordMic() {
 
 
       const max_meter_value = Math.max(...meter_values);
-
       for (let i = 0; i < meter_values.length; i++) {
         meter_values[i] = meter_values[i] / max_meter_value; // normalize with loudest value
         meter_values[i] = Math.round(meter_values[i] * 1000) / 1000; // round to 3 decimal places
       }
 
-      const filtered_values = meter_values.filter((value) => {
-        return value > 0.1;
-      });
-      if (filtered_values.length > 0) {
-        for (let i = 0; i < filtered_values.length; i++) {
-          const interval_x = (windowWidth - windowWidth * 0.5) / filtered_values.length * 4
-          circles.push(new Circle(windowWidth * 0.05 + interval_x * i, windowHeight / 2, windowWidth / 3 * filtered_values[i], filtered_values[i]));
+      const THRESHOLD = 0.02;
+      const start = meter_values.findIndex((value) => value > THRESHOLD);
+      let filtered_values = [];
+      if (start !== -1) {
+        filtered_values = meter_values.slice(start);
+      }
+
+
+
+      const n = filtered_values.length;
+      if (n > 1) {
+        const margin = width * 0.05;
+        const container = width - margin * 2;
+        const interval_x = container / (n - 1);
+        for (let i = 0; i < n; i++) {
+          const x = margin + interval_x * i;
+          circles.push(new Circle(x, height / 2, container / 4 * filtered_values[i], filtered_values[i]));
         }
       }
       mic.close();
@@ -56,7 +65,7 @@ function setup() {
 
 function draw() {
   background(233);
-  circles.toReversed().forEach(circle => {
+  circles.forEach(circle => {
     circle.draw();
   });
 }
