@@ -3,8 +3,8 @@ class Circle {
     this.n_position = n_position
     this.m = m; //meter value
     this.t = 0;
-    colorMode(HSB);
-    this.color = color(27, 6, map(this.m, 1, 0, 80, 96));
+    // colorMode(HSB);
+    this.color = color("#E7D5A3");
 
     this.speed = 1;
     this.offset = this.n_position * 10;
@@ -23,7 +23,7 @@ class Circle {
     const d = container / 4 * this.m;
     const amplitude = pg.height * 0.15 * map(this.m, 0, 1, 0.3, 1);
     const y = pg.height / 2 + amplitude * Math.sin(this.t * this.speed + this.offset);
-    pg.stroke(75, 69, 64)
+    pg.stroke("#61BDA4")
     pg.strokeWeight(3);
     // pg.noStroke();
       pg.fill(this.color);
