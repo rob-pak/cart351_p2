@@ -1,10 +1,11 @@
 class Circle {
+
   constructor(n_position, m) {
     this.n_position = n_position
     this.m = m; //meter value
     this.t = 0;
-    // colorMode(HSB);
-    this.color = color("#EBE8E5");
+    colorMode(HSB);
+    this.color = color(G.HUE, 50, 50);
 
     // this.speed = 0.5;
     this.offset = this.n_position * 10;
@@ -22,11 +23,12 @@ class Circle {
     const container = pg.width - margin * 2;
     const x = margin + this.n_position * container;
     const d = container / 4 * this.m;
-    const amplitude = pg.height * map(spread, 0.15, 0.25, 0.05, 0.4);
-    this.speed = map(spread, 0.15, 0.25, 0.25, 2);
+    const amplitude = pg.height * map(spread, 0.15, 0.25, 0.1, 0.3) * 0.5;
+    this.speed = map(spread, 0.15, 0.25, 0.25, 1.5);
+    this.color = color(G.HUE, 25, 75);
     const y = pg.height / 2 + amplitude * Math.sin(this.t * this.speed + this.offset);
     pg.stroke("#33302D")
-    pg.strokeWeight(Math.max(1, 2/960 * pg.width));
+    pg.strokeWeight(Math.max(1.5, 2/960 * pg.width));
     // pg.noStroke();
       pg.fill(this.color);
       pg.circle(x, y, d);

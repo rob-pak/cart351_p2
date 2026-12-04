@@ -1,6 +1,6 @@
 
 let pg;
-const PIXEL = 2;
+const PIXEL = 1;
 
 let meter_values = [];
 let filtered_values = [];
@@ -24,20 +24,20 @@ function recordMic() {
 
     const record_interval_id = setInterval(() => {
         console.log(meter.getValue())
-        // meter_values.push(meter.getValue());
+        meter_values.push(meter.getValue());
 
       }, 1000/60);
     setTimeout(() => {
       clearInterval(record_interval_id);
 
-      meter_values = [...G.TEST_RECORDINGS[Math.floor(Math.random() * G.TEST_RECORDINGS.length)]];
+      // meter_values = [...G.TEST_RECORDINGS[Math.floor(Math.random() * G.TEST_RECORDINGS.length)]];
       const max_meter_value = Math.max(...meter_values);
       for (let i = 0; i < meter_values.length; i++) {
         meter_values[i] = meter_values[i] / max_meter_value; // normalize with loudest value
         meter_values[i] = Math.round(meter_values[i] * 1000) / 1000; // round to 3 decimal places
       }
 
-      const THRESHOLD = 0.04;
+      const THRESHOLD = 0.08;
       const start = meter_values.findIndex((value) => value > THRESHOLD);
       filtered_values = [];
       if (start !== -1) {
@@ -64,7 +64,7 @@ function recordMic() {
 
       mic.close();
       console.log(meter_values);
-    }, 1);
+    }, 3000);
   }).catch(e => {
       // promise is rejected when the user doesn't have or allow mic access
       console.log("mic not open");
@@ -79,8 +79,12 @@ function setup() {
 function draw() {
   pg.colorMode(RGB);
 
-  pg.background("#EBE8E5");
-
+  pg.background(G.COLORS.FILL);
+  G.HUE += deltaTime / 1000 * 20;
+  if (G.HUE > 360) {
+    G.HUE -= 360;
+  }
+  console.log(G.HUE);
   circles.forEach(c => c.draw(pg, spread));
   // pg.filter(BLUR, 1);
   pg.noSmooth();
