@@ -38,4 +38,45 @@ def insertSubmission():
 def viewSubmissions():
     return render_template("view.html")
 
+
+@app.route('/insertMany')
+def insertMany():
+    data = [
+        {"date": "2026-12-04",
+         "prompt": "Record what winter sounds like."},
+        {"date": "2026-12-05",
+         "prompt": "Record happiness."},
+        {"date": "2026-12-06",
+         "prompt": "Record the sound of morning."},
+        {"date": "2026-12-07",
+         "prompt": "Record boredom."},
+        {"date": "2026-12-08",
+         "prompt": "How does the weather make you feel today?"},
+        {"date": "2026-12-09",
+         "prompt": "Record surprise."},
+        {"date": "2026-12-10",
+         "prompt": "Beatbox your feelings away."},
+        {"date": "2026-12-11",
+         "prompt": "Record the sound of home."},
+        {"date": "2026-12-12",
+         "prompt": "Record relief."},
+        {"date": "2026-12-13",
+         "prompt": "Record something that sounds like a colour."},
+        {"date": "2026-12-14",
+         "prompt": "Record the sound of being tired."},
+        {"date": "2026-12-15",
+         "prompt": "Record a celebration."},
+        {"date": "2026-12-16",
+         "prompt": "Record the sound of waiting."},
+        {"date": "2026-12-17",
+         "prompt": "Record the end of something."},
+    ]
+    try:
+        # insert many works :)
+        result = mongo.db.prompts.insert_many(data)
+        return "OK"
+    except Exception as e:
+        print(e)
+    return "OK"
+
 app.run(debug=True)

@@ -66,9 +66,6 @@ function recordMic() {
 
 
       const n = filtered_values.length > 0 ? filtered_values.length : 2;
-      const margin = width * 0.05;
-      const container = width - margin * 2;
-      const interval_x = container / (n - 1);
       for (let i = 0; i < n; i++) {
         circles.push(new Circle(i / n, filtered_values[i]));
       }
