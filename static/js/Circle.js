@@ -32,6 +32,7 @@ class Circle {
     strokeWeight(Math.max(1.5, 2/960 * width));
     // noStroke();
       fill(this.color);
-      circle(x, y, d);
+      rect(x - d / 2, y - d / 2, d, d);
+      // circle(x, y, d);
   }
 }

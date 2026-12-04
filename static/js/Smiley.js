@@ -14,7 +14,7 @@ class Smiley {
     stroke(G.STROKE);
     strokeWeight(map(this.d, 40, 1920/8, 3, 6));
     ellipse(this.x, this.y, this.d);
-    arc(this.x, this.y, this.d * 2 / 5, this.d * 1.5 / 5, PI / 12, PI * 11 / 12);
+    this.drawMouth(is_talking, volume);
     colorMode(RGB);
     noStroke();
     fill(G.STROKE);
@@ -23,6 +23,15 @@ class Smiley {
   }
 
   drawMouth(is_talking, volume) {
+    if (volume < 0.05) {
+      arc(this.x, this.y, this.d * 2 / 5, this.d * 1.5 / 5, PI / 12, PI * 11 / 12);
+    } else if (volume < 0.1) {
+      ellipse(this.x, this.y + this.d / 6, this.d / 4, this.d / 8);
+    } else if (volume < 0.3) {
+      ellipse(this.x, this.y + this.d / 6, this.d / 8, this.d / 4);
+    } else {
+      ellipse(this.x, this.y + this.d / 6, this.d / 3, this.d / 4);
+    }
 
   }
 }

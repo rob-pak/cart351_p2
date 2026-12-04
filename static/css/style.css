@@ -71,4 +71,14 @@ button {
     border: none;
     padding: 1rem 2rem;
     cursor: pointer;
+    border: 2px solid var(--text);
+}
+
+.secondary-btn {
+    background-color: var(--background);
+    color: var(--text);
+}
+
+#submit {
+    display: none;
 }
