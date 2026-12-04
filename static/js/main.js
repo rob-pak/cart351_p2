@@ -3,7 +3,9 @@ let pg;
 const PIXEL = 2;
 
 let meter_values = [];
+let filtered_values = [];
 const circles = [];
+let spread = 0;
 
 function main() {
   const record_button = document.querySelector("#record");
@@ -37,7 +39,7 @@ function recordMic() {
 
       const THRESHOLD = 0.04;
       const start = meter_values.findIndex((value) => value > THRESHOLD);
-      let filtered_values = [];
+      filtered_values = [];
       if (start !== -1) {
         filtered_values = meter_values.slice(start);
       }
@@ -54,6 +56,12 @@ function recordMic() {
           circles.push(new Circle(i / n, filtered_values[i]));
         }
       }
+
+      const average = filtered_values.reduce((sum, value) => sum + value, 0) / filtered_values.length;
+      const variance = filtered_values.reduce((sum, value) => sum + (value - average) ** 2, 0) / filtered_values.length;
+      spread = Math.sqrt(variance);
+      console.log(spread);
+
       mic.close();
       console.log(meter_values);
     }, 1);
@@ -71,8 +79,9 @@ function setup() {
 function draw() {
   pg.colorMode(RGB);
 
-  pg.background("#133537");
-  circles.forEach(c => c.draw(pg));
+  pg.background("#f2f2f2");
+
+  circles.forEach(c => c.draw(pg, spread));
   // pg.filter(BLUR, 1);
   pg.noSmooth();
   image(pg, 0, 0, width, height);
