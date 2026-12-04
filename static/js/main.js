@@ -79,7 +79,7 @@ function setup() {
 function draw() {
   pg.colorMode(RGB);
 
-  pg.background("#f2f2f2");
+  pg.background("#EBE8E5");
 
   circles.forEach(c => c.draw(pg, spread));
   // pg.filter(BLUR, 1);
