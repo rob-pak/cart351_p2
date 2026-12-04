@@ -25,9 +25,9 @@ class Circle {
     const d = container / 4 * this.m;
     const amplitude = pg.height * map(spread, 0.15, 0.25, 0.1, 0.3) * 0.5;
     this.speed = map(spread, 0.15, 0.25, 0.25, 1.5);
-    this.color = color(G.HUE, 25, 75);
+    this.color = color(G.HUE, 75, 100);
     const y = pg.height / 2 + amplitude * Math.sin(this.t * this.speed + this.offset);
-    pg.stroke("#33302D")
+    pg.stroke(G.COLORS.STROKE)
     pg.strokeWeight(Math.max(1.5, 2/960 * pg.width));
     // pg.noStroke();
       pg.fill(this.color);

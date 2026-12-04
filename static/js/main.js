@@ -10,6 +10,9 @@ let spread = 0;
 function main() {
   const record_button = document.querySelector("#record");
   record_button.addEventListener("click", recordMic);
+  for (const [key, value] of Object.entries(G.COLORS)) {
+    document.documentElement.style.setProperty(`--${key.toLowerCase()}`, value);
+  }
 }
 
 function recordMic() {
@@ -46,19 +49,16 @@ function recordMic() {
 
 
 
-      const n = filtered_values.length;
-      if (n > 1) {
-        const margin = width * 0.05;
-        const container = width - margin * 2;
-        const interval_x = container / (n - 1);
-        for (let i = 0; i < n; i++) {
-          const x = margin + interval_x * i;
-          circles.push(new Circle(i / n, filtered_values[i]));
-        }
+      const n = filtered_values.length > 0 ? filtered_values.length : 2;
+      const margin = width * 0.05;
+      const container = width - margin * 2;
+      const interval_x = container / (n - 1);
+      for (let i = 0; i < n; i++) {
+        const x = margin + interval_x * i;
+        circles.push(new Circle(i / n, filtered_values[i]));
       }
-
-      const average = filtered_values.reduce((sum, value) => sum + value, 0) / filtered_values.length;
-      const variance = filtered_values.reduce((sum, value) => sum + (value - average) ** 2, 0) / filtered_values.length;
+      const average = filtered_values.reduce((sum, value) => sum + value, 0) / n;
+      const variance = filtered_values.reduce((sum, value) => sum + (value - average) ** 2, 0) / n;
       spread = Math.sqrt(variance);
       console.log(spread);
 
@@ -79,12 +79,11 @@ function setup() {
 function draw() {
   pg.colorMode(RGB);
 
-  pg.background(G.COLORS.FILL);
+  pg.background(G.COLORS.BACKGROUND);
   G.HUE += deltaTime / 1000 * 20;
   if (G.HUE > 360) {
     G.HUE -= 360;
   }
-  console.log(G.HUE);
   circles.forEach(c => c.draw(pg, spread));
   // pg.filter(BLUR, 1);
   pg.noSmooth();

@@ -21,7 +21,7 @@
 }
 
 body {
-    color: #33302D;
+    color: var(--text);
     font-family: "PP Mondwest", sans-serif;
     font-size: 1.5rem;
     font-weight: 400;

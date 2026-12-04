@@ -4,7 +4,9 @@ class G {
   static HUE = 0;
   static COLORS = {
     FILL: "#EBE8E5",
-    STROKE: "#121211"
+    STROKE: "#111111",
+    BACKGROUND: "#E4E4E4",
+    TEXT: "#111111",
   }
 
   static TEST_RECORDINGS = [
