@@ -25,14 +25,17 @@ mongo = PyMongo(app, tlsCAFile=certifi.where())
 def index():
     return render_template("index.html")
 
-@app.route("/insertRecording", methods = ["POST"])
-def insertRecording():
+@app.route("/insertSubmission", methods = ["POST"])
+def insertSubmission():
     post_data = request.get_json()
+    data = post_data.get("data")
     today = date.today().isoformat()
+    recording = {"date": today, "data": data}
+    result = mongo.db.submissions.insert_one(recording)
     return "OK", 200
 
-@app.route("/view", methods=["GET"])
-def viewRecordings():
+@app.route("/viewSubmissions", methods=["GET"])
+def viewSubmissions():
     return render_template("view.html")
 
 app.run(debug=True)

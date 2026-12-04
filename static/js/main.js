@@ -99,6 +99,7 @@ function setup() {
   ELEMENTS.CONTROLS = document.querySelector(".controls");
   ELEMENTS.RECORD_BUTTON = document.querySelector("#record");
   ELEMENTS.SUBMIT_BUTTON = document.querySelector("#submit");
+  ELEMENTS.SUBMIT_BUTTON.addEventListener("click", submitRecording);
   console.log(smiley);
 }
 
@@ -121,6 +122,22 @@ function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
 }
 
+async function submitRecording(e) {
+  e.preventDefault();
+  const recordings_json = JSON.stringify({ "data": meter_values });
+  try {
+    response = await fetch("/insertSubmission", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: recordings_json
+    });
+    if (!response.ok) {
+      console.log(await response.text());
+    }
+  } catch (err) {
+    console.log(err)
+  }
+}
 
 
 document.addEventListener("DOMContentLoaded", () => {
