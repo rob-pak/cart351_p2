@@ -65,13 +65,14 @@ canvas {
     padding: 3rem;
 }
 
-button {
+button, .btn {
     background-color: var(--text);
     color: var(--background);
     border: none;
     padding: 1rem 2rem;
     cursor: pointer;
     border: 2px solid var(--text);
+    text-decoration: none;
 }
 
 .secondary-btn {

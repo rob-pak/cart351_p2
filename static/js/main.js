@@ -7,7 +7,6 @@ let smiley;
 let current_volume = 0;
 let elapsed = 0;
 let is_recording = true;
-let prompt = ""
 const ELEMENTS = {
   TITLE: null,
   DESCRIPTION: null,
@@ -24,7 +23,7 @@ function recordMic() {
   mic.open().then(() => {
     is_recording = true;
     ELEMENTS.CONTROLS.style.display = "none";
-    ELEMENTS.TITLE.textContent = prompt;
+    ELEMENTS.TITLE.textContent = "Recording";
       // promise resolves when input is available
       console.log("mic open");
       // print the incoming mic levels in decibels
@@ -106,9 +105,6 @@ async function setup() {
   }
 
 
-  for (const [key, value] of Object.entries(G.COLORS)) {
-    document.documentElement.style.setProperty(`--${key.toLowerCase()}`, value);
-  }
 }
 
 function draw() {
