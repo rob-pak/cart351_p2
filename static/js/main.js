@@ -7,21 +7,13 @@ let smiley;
 let current_volume = 0;
 let elapsed = 0;
 let is_recording = true;
-let prompt = "How does the weather make you feel today?"
+let prompt = ""
 const ELEMENTS = {
   TITLE: null,
   DESCRIPTION: null,
   CONTROLS: null,
   RECORD_BUTTON: null,
   SUBMIT_BUTTON: null
-}
-
-function main() {
-  const record_button = document.querySelector("#record");
-  record_button.addEventListener("click", recordMic);
-  for (const [key, value] of Object.entries(G.COLORS)) {
-    document.documentElement.style.setProperty(`--${key.toLowerCase()}`, value);
-  }
 }
 
 function recordMic() {
@@ -88,7 +80,7 @@ function recordMic() {
   });
 }
 
-function setup() {
+async function setup() {
   G.canvas = createCanvas(windowWidth, windowHeight);
   smiley = new Smiley(width / 2, height / 2, width / 8);
   ELEMENTS.TITLE = document.querySelector(".title h1");
@@ -97,7 +89,26 @@ function setup() {
   ELEMENTS.RECORD_BUTTON = document.querySelector("#record");
   ELEMENTS.SUBMIT_BUTTON = document.querySelector("#submit");
   ELEMENTS.SUBMIT_BUTTON.addEventListener("click", submitRecording);
-  console.log(smiley);
+
+  ELEMENTS.RECORD_BUTTON.addEventListener("click", recordMic);
+
+  try {
+    let res = await fetch("/getPrompt");
+    let data = await res.json();
+    console.log(data);
+    if (!res.ok) {
+      console.log(await res.error);
+    } else {
+      ELEMENTS.TITLE.textContent = data.prompt;
+    }
+  } catch (err) {
+    console.log(err)
+  }
+
+
+  for (const [key, value] of Object.entries(G.COLORS)) {
+    document.documentElement.style.setProperty(`--${key.toLowerCase()}`, value);
+  }
 }
 
 function draw() {
@@ -135,8 +146,3 @@ async function submitRecording(e) {
     console.log(err)
   }
 }
-
-
-document.addEventListener("DOMContentLoaded", () => {
-  main();
-})

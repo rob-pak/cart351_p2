@@ -34,10 +34,28 @@ def insertSubmission():
     result = mongo.db.submissions.insert_one(recording)
     return "OK", 200
 
-@app.route("/viewSubmissions", methods=["GET"])
+@app.route("/view")
 def viewSubmissions():
     return render_template("view.html")
 
+@app.route("/getSubmissions")
+def getSubmissions():
+    today = date.today().isoformat()
+    results = mongo.db.submissions.find({
+        "date": today
+    });
+    return list(results)
+
+@app.route("/getPrompt")
+def getPrompt():
+    today = date.today().isoformat()
+    result = mongo.db.prompts.find_one({
+        "date": today
+    });
+    print(result)
+    if result is None:
+        return "No prompt for today", 404
+    return result
 
 @app.route('/insertMany')
 def insertMany():

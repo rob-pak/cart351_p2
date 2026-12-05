@@ -375,3 +375,7 @@ class G {
   // pick one at random (copy the array so your code can change it safely):
   // meter_values = [...TEST_RECORDINGS[Math.floor(Math.random() * TEST_RECORDINGS.length)]];
 }
+
+for (const [key, value] of Object.entries(G.COLORS)) {
+  document.documentElement.style.setProperty(`--${key.toLowerCase()}`, value);
+}
