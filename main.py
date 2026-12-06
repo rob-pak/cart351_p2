@@ -27,6 +27,7 @@ def index():
 
 @app.route("/insertSubmission", methods = ["POST"])
 def insertSubmission():
+    # insert a single recording into the db, save it with the server's date
     post_data = request.get_json()
     data = post_data.get("data")
     today = date.today().isoformat()
@@ -40,6 +41,7 @@ def viewSubmissions():
 
 @app.route("/getSubmissions")
 def getSubmissions():
+    # get all submissions (recordings) from today
     today = date.today().isoformat()
     results = mongo.db.submissions.find({
         "date": today
@@ -48,6 +50,7 @@ def getSubmissions():
 
 @app.route("/getPrompt")
 def getPrompt():
+    # get today's prompt
     today = date.today().isoformat()
     result = mongo.db.prompts.find_one({
         "date": today

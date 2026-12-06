@@ -9,6 +9,7 @@ class G {
     TEXT: "#111111",
   }
 
+  // test values i used before connecting to the db. some of them are my own, some are AI generated
   static TEST_RECORDINGS = [
     // my beatboxing
     [
@@ -371,9 +372,6 @@ class G {
         0.033, 0.031, 0.076, 0.041
       ],
   ];
-
-  // pick one at random (copy the array so your code can change it safely):
-  // meter_values = [...TEST_RECORDINGS[Math.floor(Math.random() * TEST_RECORDINGS.length)]];
 }
 
 for (const [key, value] of Object.entries(G.COLORS)) {

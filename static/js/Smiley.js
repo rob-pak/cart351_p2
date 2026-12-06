@@ -1,3 +1,5 @@
+// code i took from the smiley class found on this page: https://editor.p5js.org/Erica_T/sketches/QXF0GoJEz
+// i just adapted it so it works with my project
 class Smiley {
   constructor(x, y, d) {
     this.x = x;
@@ -5,16 +7,22 @@ class Smiley {
     this.d = d;
   }
 
-  draw(is_talking, volume) {
+  draw(volume) {
     this.x = width / 2;
     this.y = height / 2;
     this.d = width / 8;
+
+    // head
     colorMode(HSB);
     fill(G.HUE, 75, 100);
     stroke(G.STROKE);
     strokeWeight(map(this.d, 40, 1920/8, 3, 6));
     ellipse(this.x, this.y, this.d);
-    this.drawMouth(is_talking, volume);
+
+    // mouth
+    this.drawMouth(volume);
+
+    // eyes
     colorMode(RGB);
     noStroke();
     fill(G.STROKE);
@@ -22,7 +30,8 @@ class Smiley {
     circle(this.x + (this.d * 0.1), this.y - (this.d * 0.03), map(this.d, 40, 1920/8, 4, 12));
   }
 
-  drawMouth(is_talking, volume) {
+  drawMouth(volume) {
+    // change shape of mouth depending on volume
     if (volume < 0.05) {
       arc(this.x, this.y, this.d * 2 / 5, this.d * 1.5 / 5, PI / 12, PI * 11 / 12);
     } else if (volume < 0.1) {
