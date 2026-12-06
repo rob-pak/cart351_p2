@@ -30,7 +30,6 @@ function recordMic() {
 
     const record_interval_id = setInterval(() => {
       elapsed += 1000 / 60;
-      console.log(elapsed);
       if (elapsed > 75) {
         current_volume = meter.getValue();
         elapsed -= 75;
@@ -94,7 +93,6 @@ async function setup() {
   try {
     let res = await fetch("/getPrompt");
     let data = await res.json();
-    console.log(data);
     if (!res.ok) {
       console.log(await res.error);
     } else {
@@ -137,6 +135,8 @@ async function submitRecording(e) {
     });
     if (!response.ok) {
       console.log(await response.text());
+    } else {
+      window.location.href = "/view";
     }
   } catch (err) {
     console.log(err)

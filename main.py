@@ -42,7 +42,7 @@ def viewSubmissions():
 def getSubmissions():
     today = date.today().isoformat()
     results = mongo.db.submissions.find({
-        "date": "2026-12-05"
+        "date": today
     });
     return list(results)
 

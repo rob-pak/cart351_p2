@@ -23,8 +23,8 @@ class Circle {
     const container = width - margin * 2;
     const x = margin + this.n_position * container;
     const d = container / 4 * this.m;
-    const amplitude = height * map(spread, 0.15, 0.25, 0.1, 0.3) * 0.5;
-    this.speed = map(spread, 0.15, 0.25, 0.25, 1.5);
+    const amplitude = height * map(spread, 0, 0.25, 0.1, 0.4) * 0.5;
+    this.speed = map(spread, 0, 0.25, 0.25, 1.5);
     colorMode(HSB);
     this.color = color(G.HUE, 75, 100);
     const y = height / 2 + amplitude * Math.sin(this.t * this.speed + this.offset);

@@ -2,15 +2,22 @@ let circles = [];
 const ARRAY_LENGTH = 180;
 let average_meter_values = Array(ARRAY_LENGTH).fill(0);
 let filtered_values = [];
-let participants = 1;
+let submissions = 1;
 let spread = 0;
+
+const ELEMENTS = {
+  SUBMISSIONS: null,
+  PROMPT: null,
+}
+
 
 async function loadData() {
   const url = `/getSubmissions`;
   try {
     let res = await fetch(url);
     let data = await res.json();
-    participants = data.length;
+    submissions = data.length;
+    ELEMENTS.SUBMISSIONS.textContent = submissions;
     data.forEach(set => {
       set.data.length = ARRAY_LENGTH;
       for (let i = 0; i < ARRAY_LENGTH; i++) {
@@ -18,8 +25,20 @@ async function loadData() {
       }
     });
 
+    try {
+      let res = await fetch("/getPrompt");
+      let data = await res.json();
+      if (!res.ok) {
+        console.log(await res.error);
+      } else {
+        ELEMENTS.PROMPT.textContent = data.prompt;
+      }
+    } catch (err) {
+      console.log(err)
+    }
+
     for (let i = 0; i < average_meter_values.length; i++) {
-      average_meter_values[i] /= participants;
+      average_meter_values[i] /= submissions;
       average_meter_values[i] = Math.round(average_meter_values[i] * 1000) / 1000; // round to 3 decimal places
     }
 
@@ -29,13 +48,15 @@ async function loadData() {
       filtered_values = average_meter_values.slice(start);
     }
 
-    console.log(filtered_values)
   } catch (err) {
     console.log(err)
   }
 }
 
 async function setup() {
+  ELEMENTS.SUBMISSIONS = document.querySelector(".submissions-count");
+  ELEMENTS.PROMPT = document.querySelector(".prompt");
+
   await loadData();
   const n = filtered_values.length > 0 ? filtered_values.length : 2;
   for (let i = 0; i < n; i++) {
