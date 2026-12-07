@@ -374,6 +374,7 @@ class G {
   ];
 }
 
+// load js declared colors into the css as variables
 for (const [key, value] of Object.entries(G.COLORS)) {
   document.documentElement.style.setProperty(`--${key.toLowerCase()}`, value);
 }
